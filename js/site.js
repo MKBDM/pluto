@@ -15,6 +15,13 @@
     if (e.key === 'pluto-theme' && (e.newValue === 'light' || e.newValue === 'dark')) applyTheme(e.newValue);
   });
 
+  /* Шапка: выпадающий список языков закрывается по клику вне списка и по Esc */
+  var lsd = document.querySelector('.lsd');
+  if (lsd) {
+    document.addEventListener('click', function (e) { if (lsd.open && !lsd.contains(e.target)) lsd.removeAttribute('open'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lsd.open) { lsd.removeAttribute('open'); var sm = lsd.querySelector('summary'); if (sm) sm.focus(); } });
+  }
+
   /* Страница «Исследования»: вопросы и ответы */
   var qbtns = document.querySelectorAll('[data-q]');
   if (qbtns.length) {
